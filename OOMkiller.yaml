@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp3
+spec:
+  containers:
+  - name: myapp3
+    image: nginx:latest
+    ports:
+    - containerPort: 80
+    resources:
+      requests:
+        cpu: "100m" # "300m" is 0.3 CPU cores for crashloop
+        memory: "128Mi" # "300Mi" is 300 Mebibytes for crashloop
+      limits:
+        cpu: "250m"
+        memory: "256Mi"
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 80
+      initialDelaySeconds: 10 # "0" is 0 seconds for crashloop
+      periodSeconds: 1
+      failureThreshold: 1

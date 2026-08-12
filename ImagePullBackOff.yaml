@@ -1,0 +1,23 @@
+# apiVersion: v1
+# kind: Pod
+# metadata:
+#   name: myapp
+# spec:
+#   containers:
+#   - name: myapp
+#     image: nginx:1.99.99   # tag doesn't exist
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myapp
+spec:
+  containers:
+  - name: myapp
+    image: nginx:1.25
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "128Mi"
+      limits:
+        cpu: "250m"
+        memory: "256Mi"
