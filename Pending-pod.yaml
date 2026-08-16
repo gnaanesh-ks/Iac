@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: myapp
+  name: myapp4
 spec:
   containers:
   - name: myapp
     image: nginx:1.25
     resources:
       requests:
-        cpu: "100"
+        cpu: "100m"
         memory: "128Mi"
       limits:
         cpu: "250m"
